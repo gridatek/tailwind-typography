@@ -1,220 +1,114 @@
 # Typography Migration Guide
 
-This document outlines the process for migrating styles from the official Tailwind CSS Typography plugin (`typography.css`) to our custom `tw-prose` package using Tailwind CSS v4 variables.
+How to port styles from the official Tailwind CSS Typography plugin to `tw-prose`. Follow it when the plugin adds or changes a style.
 
-## Overview
+## Files
 
-The goal is to create a complete CSS-only version of the Tailwind Typography plugin that:
-
-- Uses `@utility` directives compatible with Tailwind CSS v4
-- Utilizes official Tailwind v4 CSS variables for consistency
-- Provides all typography styling without requiring the JavaScript plugin
-- Maintains full compatibility with dark mode and responsive design
-
-## Source Files
-
-### Primary Sources
-
-1. **`typography.css`** - The official Tailwind Typography plugin CSS output
-   - Contains all the prose styling rules
-   - Includes all element selectors and their properties
-   - Source of truth for what elements should be styled
-
-2. **`tailwind-v4-variables.md`** - Reference document for Tailwind v4 variables
-   - Contains exact variable names for colors, spacing, typography, etc.
-   - Use this to find the correct v4 variable equivalents
-
-### Target File
-
-- **`packages/tw-prose/index.css`** - Our custom implementation
+- **`docs/typography.css`** - CSS output of the official plugin, the reference for what should be styled
+- **`node_modules/@tailwindcss/typography/src/styles.js`** - The same styles in the installed version of the plugin
+- **`docs/tailwind-v4-variables.md`** - Names and values of the Tailwind CSS v4 variables
+- **`packages/tw-prose/src/styles.mjs`** - Where the `tw-prose` styles live. **Make your changes here**
+- **`packages/tw-prose/index.css`** - Generated from `styles.mjs`. Do not edit it
 
 ## Migration Process
 
-### Step 1: Analyze typography.css Structure
+### Step 1: Map the Values
 
-Read through `typography.css` and identify:
+| Official plugin              | tw-prose                                                          |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Colors                       | `var(--tw-prose-*)`                                               |
+| Font size of the prose block | `var(--text-sm)`, `var(--text-base)`, `var(--text-lg)`, …         |
+| Other font sizes and spacing | The same `em` value, so that everything scales with the font size |
+| `font-weight: 600`           | `var(--font-weight-semibold)`                                     |
+| `line-height: 1.5`           | `var(--leading-normal)`                                           |
+| Other line heights           | The same number                                                   |
+| `border-radius: 0.375rem`    | `var(--radius-md)`                                                |
 
-- All HTML elements being styled (h1-h6, p, a, strong, em, code, pre, ul, ol, li, table, etc.)
-- CSS properties applied to each element
-- Color values, spacing values, font sizes, etc.
-- Responsive modifiers (prose-sm, prose-lg, prose-xl, prose-2xl)
-- Dark mode variants (prose-invert)
+### Step 2: Add the Rule
 
-### Step 2: Map CSS Properties to Tailwind v4 Variables
+Add the selector and its properties to `base` in `styles.mjs`:
 
-For each CSS property found in typography.css, find the equivalent Tailwind v4 variable:
+```js
+export const base = {
+  h1: {
+    color: 'var(--tw-prose-headings)',
+    fontWeight: 'var(--font-weight-extrabold)',
+    fontSize: '2.25em',
+    marginTop: '0',
+    marginBottom: '0.8888889em',
+    lineHeight: '1.1111111',
+  },
+};
+```
 
-#### Color Mapping
-
-- `#374151` → `--color-gray-700` or custom `--tw-prose-*` variables
-- `#111827` → `--color-gray-900` or custom variables
-- Use `tailwind-v4-variables.md` to find exact color variable names
-
-#### Spacing Mapping
-
-- `1.25rem` → `calc(var(--spacing) * 5)` (since 1rem = var(--spacing) \* 4)
-- `0.5rem` → `calc(var(--spacing) * 2)`
-- `2rem` → `calc(var(--spacing) * 8)`
-
-#### Typography Mapping
-
-- `font-size: 1.5rem` → `font-size: var(--text-2xl)`
-- `font-size: 1.125rem` → `font-size: var(--text-lg)`
-- `line-height: 1.75` → `line-height: var(--leading-7)`
-- `font-weight: 600` → `font-weight: var(--font-weight-semibold)`
-
-### Step 3: Convert Selectors to @utility Format
-
-Transform standard CSS selectors to `@utility` directive format:
-
-#### Before (typography.css):
+Write only the selector itself. The generator adds the `:where()` wrapper and the `not-prose` exclusion:
 
 ```css
-.prose h1 {
-  color: #111827;
-  font-size: 2.25rem;
-  font-weight: 800;
+& :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  /* … */
 }
 ```
 
-#### After (index.css):
+- `'&'` is the prose element itself
+- A selector starting with `>` only matches direct children of the prose element, for example `'> :first-child'`
+- A pseudo-element goes at the end, for example `'ul > li::marker'`
 
-```css
-@utility prose {
-  & :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-    color: var(--tw-prose-headings);
-    font-size: var(--text-4xl);
-    font-weight: var(--font-weight-extrabold);
-  }
-}
+### Step 3: Add the Size Variants
+
+`sizes` holds one value per size, in the order `sm`, `lg`, `xl`, `2xl`. Use a single value when all sizes agree:
+
+```js
+export const sizes = {
+  h1: {
+    fontSize: ['2.1428571em', '2.6666667em', '2.8em', '2.6666667em'],
+    marginTop: '0',
+  },
+};
 ```
 
-### Step 4: Implement CSS Variables System
+### Step 4: Add the Colors
 
-Define the default colours in a `@theme default` block, so users can override them in their own `@theme`:
+`colors` holds a light and a dark value for each variable. A number is a shade of the theme's gray:
 
-```css
-@theme default {
-  /* Light theme variables */
-  --tw-prose-body: var(--color-gray-700);
-  --tw-prose-headings: var(--color-gray-900);
-  /* ... more variables */
-
-  /* Dark theme variables, used by prose-invert */
-  --tw-prose-invert-body: var(--color-gray-300);
-  --tw-prose-invert-headings: var(--color-white);
-  /* ... more invert variables */
-}
+```js
+export const colors = {
+  body: [700, 300],
+  headings: [900, 'var(--color-white)'],
+};
 ```
 
-Do not define them inside `@utility prose`: a value set there wins over the user's `@theme`.
+The generator uses it for the defaults, the gray themes and `prose-invert`. The defaults go in a `@theme default` block, so users can override them in their own `@theme`. Do not set `--tw-prose-*` variables in `base`: a value set there wins over the user's `@theme`.
 
-### Step 5: Handle Size Variants
+### Step 5: Generate and Test
 
-Create separate `@utility` directives for each size:
-
-```css
-@utility prose-sm {
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-
-  & :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-    font-size: var(--text-3xl);
-    /* ... adjusted sizes */
-  }
-}
+```bash
+npm run generate         # Write index.css
+npm test                 # Library tests
+npm run test:playwright  # Compare computed styles with the official plugin
 ```
 
-## Implementation Checklist
+Commit `styles.mjs` and `index.css` together. CI fails if they do not match.
 
-### Core Elements to Style
+If the new element is not in the demo content yet, add it to `apps/demo/src/app/components/prose-content.component.ts` and to `apps/demo/e2e/typography-comparison.spec.ts`, so that it is compared too.
 
-- [ ] **Headings**: h1, h2, h3, h4, h5, h6
-- [ ] **Text**: p, strong, em, small, mark, del, ins
-- [ ] **Links**: a (with various states)
-- [ ] **Lists**: ul, ol, li (including nested lists)
-- [ ] **Code**: code, pre, kbd
-- [ ] **Tables**: table, thead, tbody, tfoot, tr, th, td
-- [ ] **Media**: img, video, figure, figcaption
-- [ ] **Quotes**: blockquote, q, cite
-- [ ] **Other**: hr, dl, dt, dd, address, abbr, sub, sup
+## What Is Covered
 
-### Size Variants
+- All the elements styled by the official plugin
+- Sizes: `prose-sm`, `prose` (base), `prose-lg`, `prose-xl`, `prose-2xl`
+- Gray themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
+- Dark mode with `prose-invert`
+- All the element modifiers, such as `prose-headings:` and `prose-a:`
 
-- [ ] `prose-sm` - Small/compact typography
-- [ ] `prose` - Default size (base)
-- [ ] `prose-lg` - Large typography
-- [ ] `prose-xl` - Extra large typography
-- [ ] `prose-2xl` - Huge typography
-
-### Theme Support
-
-- [ ] Light mode colors (default variables)
-- [ ] Dark mode colors (invert variables)
-- [ ] Proper CSS variable usage throughout
-
-### Advanced Features
-
-- [ ] Form elements (input, select, textarea, button, etc.)
-- [ ] Interactive elements (details, summary)
-- [ ] Semantic elements (time, address, fieldset, legend)
-- [ ] Proper `:where()` selector usage with `not-prose` exclusions
-
-## Variable Reference Quick Guide
-
-### Common Conversions
-
-#### Spacing (1rem = --spacing \* 4)
-
-- `0.25rem` = `calc(var(--spacing) * 1)`
-- `0.5rem` = `calc(var(--spacing) * 2)`
-- `0.75rem` = `calc(var(--spacing) * 3)`
-- `1rem` = `calc(var(--spacing) * 4)`
-- `1.25rem` = `calc(var(--spacing) * 5)`
-- `1.5rem` = `calc(var(--spacing) * 6)`
-- `2rem` = `calc(var(--spacing) * 8)`
-
-#### Font Sizes
-
-- `var(--text-xs)` = 0.75rem
-- `var(--text-sm)` = 0.875rem
-- `var(--text-base)` = 1rem
-- `var(--text-lg)` = 1.125rem
-- `var(--text-xl)` = 1.25rem
-- `var(--text-2xl)` = 1.5rem
-- `var(--text-3xl)` = 1.875rem
-- `var(--text-4xl)` = 2.25rem
-
-#### Font Weights
-
-- `var(--font-weight-normal)` = 400
-- `var(--font-weight-medium)` = 500
-- `var(--font-weight-semibold)` = 600
-- `var(--font-weight-bold)` = 700
-- `var(--font-weight-extrabold)` = 800
-
-## Testing Strategy
-
-1. **Visual Comparison**: Compare output with official Typography plugin
-2. **Element Coverage**: Ensure all HTML elements are properly styled
-3. **Responsive Design**: Test all size variants (sm, base, lg, xl, 2xl)
-4. **Dark Mode**: Verify dark mode works with class-based toggling
-5. **Edge Cases**: Test nested elements, mixed content, unusual combinations
-
-## Notes
-
-- Always use `calc(var(--spacing) * N)` for spacing calculations
-- Prefer Tailwind v4 variables over hardcoded values
-- Maintain the `:where()` selector pattern for specificity control
-- Include `not-prose` exclusions for all selectors
-- Test thoroughly in both light and dark modes
+Not covered: the link color themes (`prose-red`, `prose-blue`, etc.) and the plugin options, such as a custom `className`.
 
 ## File Structure
 
 ```
 packages/tw-prose/
-├── index.css          # Main implementation file
-└── package.json       # Package configuration
+├── index.css               # Generated stylesheet, published to npm
+├── package.json            # Package configuration
+├── README.md               # Package documentation
+├── scripts/generate.mjs    # Generates index.css
+├── src/styles.mjs          # Source of all styles
+└── test/                   # Library tests
 ```
-
-This migration process ensures our `tw-prose` package provides complete feature parity with the official Tailwind Typography plugin while being fully compatible with Tailwind CSS v4.

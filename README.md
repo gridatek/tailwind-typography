@@ -29,9 +29,9 @@ Then use in your HTML:
 </article>
 ```
 
-## Customising colours
+## Customizing colors
 
-Every colour has a default. Override any of them in your own `@theme` block:
+Every color has a default. Override any of them in your own `@theme` block:
 
 ```css
 @theme {
@@ -42,7 +42,7 @@ Every colour has a default. Override any of them in your own `@theme` block:
 
 The `--tw-prose-invert-*` variables are the ones used by `prose-invert`. See the top of [`index.css`](packages/tw-prose/index.css) for the full list.
 
-To change colours for one part of the page only, set the variables on an element around the prose block:
+To change colors for one part of the page only, set the variables on an element around the prose block:
 
 ```css
 .blog-post {
@@ -80,9 +80,9 @@ To toggle dark mode with a `.dark` class instead of the system setting, also add
 - `.prose prose-xl` - Extra large typography
 - `.prose prose-2xl` - 2X large typography
 
-**Grey themes (use with `.prose`):**
+**Gray themes (use with `.prose`):**
 
-- `.prose prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral` and `prose-stone` - Match the grey used in your design. They also work with `prose-invert`.
+- `.prose prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral` and `prose-stone` - Match the gray used in your design. They also work with `prose-invert`.
 
 **Dark mode:**
 
@@ -102,7 +102,7 @@ Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`,
 
 ## Features
 
-- ✅ **Complete prose styling** for all HTML elements
+- ✅ **Complete prose styling** for headings, paragraphs, lists, tables, code and more
 - ✅ **Multiple size variants** with proportional scaling
 - ✅ **Dark mode support** with CSS variables
 - ✅ **No JavaScript required** - pure CSS implementation
@@ -116,15 +116,15 @@ Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`,
 
 - All core prose styling (headings, paragraphs, lists, tables, code blocks, etc.)
 - Size variants: `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`
-- Grey colour themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
+- Gray color themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
 - Dark mode support with `prose-invert`
 - CSS-only approach (no plugin required)
 - Element modifiers such as `prose-headings:{utility}` and `prose-p:{utility}`
 
 **❌ What this doesn't include:**
 
-- Color variants (`prose-red`, `prose-blue`, etc.)
-- Advanced plugin-generated utilities
+- Link color themes (`prose-red`, `prose-blue`, etc.). Set `--tw-prose-links` instead
+- The plugin options, such as a custom `className`
 
 Choose this if you want simple, lightweight typography without the full plugin overhead.
 
@@ -146,7 +146,14 @@ npm run dev
 # Regenerate packages/tw-prose/index.css after editing src/styles.mjs
 npm run generate
 
-# Build all packages
+# Test the library
+npm test
+
+# Compare with the official plugin in Chromium, Firefox and WebKit
+# (run `npx playwright install` in apps/demo once first)
+npm run test:playwright
+
+# Build the demo app
 npm run build
 
 # Format code
