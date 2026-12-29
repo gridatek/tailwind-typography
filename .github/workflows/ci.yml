@@ -33,11 +33,11 @@ jobs:
         run: npm run format -- --check
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
         working-directory: apps/demo
 
       - name: Run Playwright tests
-        run: npx playwright test --project=chromium
+        run: npx playwright test
         working-directory: apps/demo
         env:
           CI: true
