@@ -32,6 +32,9 @@ jobs:
       - name: Format check
         run: npm run format -- --check
 
+      - name: Check that index.css is up to date
+        run: npm run generate && git diff --exit-code packages/tw-prose/index.css
+
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium firefox webkit
         working-directory: apps/demo

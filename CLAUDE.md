@@ -19,6 +19,7 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 - `npm run start --workspace=apps/demo` - Start only the demo app (Angular serve)
 - `npm run update-demo-version` - Sync demo app version with tw-prose package version
+- `npm run generate` - Regenerate `packages/tw-prose/index.css` from `packages/tw-prose/src/styles.mjs`
 
 ### Demo App (Angular)
 
@@ -87,6 +88,7 @@ The `index.css` file is organized as follows:
 
 ### Styling Approach
 
+- `index.css` is generated: edit `packages/tw-prose/src/styles.mjs`, then run `npm run generate`
 - Uses CSS `:where()` pseudo-class with `not-prose` exclusions
 - Maintains semantic HTML styling while providing opt-out mechanisms
 - All measurements use relative units (em) for scalability
