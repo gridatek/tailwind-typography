@@ -26,6 +26,9 @@ jobs:
       - name: Build packages
         run: npm run build
 
+      - name: Test the library
+        run: npm test
+
       - name: Format check
         run: npm run format -- --check
 
