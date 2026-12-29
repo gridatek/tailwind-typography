@@ -67,6 +67,18 @@ To toggle dark mode with a `.dark` class instead of the system setting, also add
 
 - `.prose-invert` - Dark theme variant (or use with CSS `dark:` classes)
 
+**Element modifiers:**
+
+Style one kind of element inside the prose block, for example `prose-headings:underline` or `prose-a:text-blue-600`:
+
+```html
+<article class="prose prose-headings:underline prose-a:text-blue-600 prose-a:hover:text-blue-500">
+  …
+</article>
+```
+
+Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`, `figcaption`, `strong`, `em`, `kbd`, `code`, `pre`, `ol`, `ul`, `li`, `dl`, `dt`, `dd`, `table`, `thead`, `tr`, `th`, `td`, `img`, `picture`, `video` and `hr`.
+
 ## Features
 
 - ✅ **Complete prose styling** for all HTML elements
@@ -85,10 +97,10 @@ To toggle dark mode with a `.dark` class instead of the system setting, also add
 - Size variants: `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`
 - Dark mode support with `prose-invert`
 - CSS-only approach (no plugin required)
+- Element modifiers such as `prose-headings:{utility}` and `prose-p:{utility}`
 
 **❌ What this doesn't include:**
 
-- Element-specific modifiers (`prose-headings:{utility}`, `prose-p:{utility}`, etc.)
 - Color variants (`prose-red`, `prose-blue`, etc.)
 - Advanced plugin-generated utilities
 
