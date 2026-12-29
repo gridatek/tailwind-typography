@@ -1,13 +1,13 @@
 # Tailwind CSS v4 - Complete CSS Variables List
 
-This is the complete list of all default CSS variables (theme variables) available in Tailwind CSS v4 (checked against 4.1.17).
+This is the complete list of all default CSS variables (theme variables) available in Tailwind CSS v4 (checked against 4.3.5).
 
 ## Font Families
 
 ```css
 --font-sans:
-  ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-  'Noto Color Emoji';
+  -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+  sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 --font-mono:
   ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
@@ -315,7 +315,7 @@ This is the complete list of all default CSS variables (theme variables) availab
 --color-gray-950: oklch(13% 0.028 261.692);
 
 /* Zinc */
---color-zinc-50: oklch(98.5% 0 0);
+--color-zinc-50: oklch(98.5% 0 none);
 --color-zinc-100: oklch(96.7% 0.001 286.375);
 --color-zinc-200: oklch(92% 0.004 286.32);
 --color-zinc-300: oklch(87.1% 0.006 286.286);
@@ -328,17 +328,17 @@ This is the complete list of all default CSS variables (theme variables) availab
 --color-zinc-950: oklch(14.1% 0.005 285.823);
 
 /* Neutral */
---color-neutral-50: oklch(98.5% 0 0);
---color-neutral-100: oklch(97% 0 0);
---color-neutral-200: oklch(92.2% 0 0);
---color-neutral-300: oklch(87% 0 0);
---color-neutral-400: oklch(70.8% 0 0);
---color-neutral-500: oklch(55.6% 0 0);
---color-neutral-600: oklch(43.9% 0 0);
---color-neutral-700: oklch(37.1% 0 0);
---color-neutral-800: oklch(26.9% 0 0);
---color-neutral-900: oklch(20.5% 0 0);
---color-neutral-950: oklch(14.5% 0 0);
+--color-neutral-50: oklch(98.5% 0 none);
+--color-neutral-100: oklch(97% 0 none);
+--color-neutral-200: oklch(92.2% 0 none);
+--color-neutral-300: oklch(87% 0 none);
+--color-neutral-400: oklch(70.8% 0 none);
+--color-neutral-500: oklch(55.6% 0 none);
+--color-neutral-600: oklch(43.9% 0 none);
+--color-neutral-700: oklch(37.1% 0 none);
+--color-neutral-800: oklch(26.9% 0 none);
+--color-neutral-900: oklch(20.5% 0 none);
+--color-neutral-950: oklch(14.5% 0 none);
 
 /* Stone */
 --color-stone-50: oklch(98.5% 0.001 106.423);
@@ -352,6 +352,58 @@ This is the complete list of all default CSS variables (theme variables) availab
 --color-stone-800: oklch(26.8% 0.007 34.298);
 --color-stone-900: oklch(21.6% 0.006 56.043);
 --color-stone-950: oklch(14.7% 0.004 49.25);
+
+/* Mauve */
+--color-mauve-50: oklch(98.5% 0 none);
+--color-mauve-100: oklch(96% 0.003 325.6);
+--color-mauve-200: oklch(92.2% 0.005 325.62);
+--color-mauve-300: oklch(86.5% 0.012 325.68);
+--color-mauve-400: oklch(71.1% 0.019 323.02);
+--color-mauve-500: oklch(54.2% 0.034 322.5);
+--color-mauve-600: oklch(43.5% 0.029 321.78);
+--color-mauve-700: oklch(36.4% 0.029 323.89);
+--color-mauve-800: oklch(26.3% 0.024 320.12);
+--color-mauve-900: oklch(21.2% 0.019 322.12);
+--color-mauve-950: oklch(14.5% 0.008 326);
+
+/* Olive */
+--color-olive-50: oklch(98.8% 0.003 106.5);
+--color-olive-100: oklch(96.6% 0.005 106.5);
+--color-olive-200: oklch(93% 0.007 106.5);
+--color-olive-300: oklch(88% 0.011 106.6);
+--color-olive-400: oklch(73.7% 0.021 106.9);
+--color-olive-500: oklch(58% 0.031 107.3);
+--color-olive-600: oklch(46.6% 0.025 107.3);
+--color-olive-700: oklch(39.4% 0.023 107.4);
+--color-olive-800: oklch(28.6% 0.016 107.4);
+--color-olive-900: oklch(22.8% 0.013 107.4);
+--color-olive-950: oklch(15.3% 0.006 107.1);
+
+/* Mist */
+--color-mist-50: oklch(98.7% 0.002 197.1);
+--color-mist-100: oklch(96.3% 0.002 197.1);
+--color-mist-200: oklch(92.5% 0.005 214.3);
+--color-mist-300: oklch(87.2% 0.007 219.6);
+--color-mist-400: oklch(72.3% 0.014 214.4);
+--color-mist-500: oklch(56% 0.021 213.5);
+--color-mist-600: oklch(45% 0.017 213.2);
+--color-mist-700: oklch(37.8% 0.015 216);
+--color-mist-800: oklch(27.5% 0.011 216.9);
+--color-mist-900: oklch(21.8% 0.008 223.9);
+--color-mist-950: oklch(14.8% 0.004 228.8);
+
+/* Taupe */
+--color-taupe-50: oklch(98.6% 0.002 67.8);
+--color-taupe-100: oklch(96% 0.002 17.2);
+--color-taupe-200: oklch(92.2% 0.005 34.3);
+--color-taupe-300: oklch(86.8% 0.007 39.5);
+--color-taupe-400: oklch(71.4% 0.014 41.2);
+--color-taupe-500: oklch(54.7% 0.021 43.1);
+--color-taupe-600: oklch(43.8% 0.017 39.3);
+--color-taupe-700: oklch(36.7% 0.016 35.7);
+--color-taupe-800: oklch(26.8% 0.011 36.5);
+--color-taupe-900: oklch(21.4% 0.009 43.1);
+--color-taupe-950: oklch(14.7% 0.004 49.3);
 ```
 
 ## Basic Colors
