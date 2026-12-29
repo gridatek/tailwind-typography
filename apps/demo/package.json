@@ -9,6 +9,7 @@
     "test:playwright": "playwright test",
     "test:playwright-ui": "playwright test --ui",
     "test:playwright-headed": "playwright test --headed",
+    "preview": "node scripts/preview.js",
     "update-version": "node scripts/update-version.js"
   },
   "private": true,
