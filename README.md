@@ -106,7 +106,7 @@ Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`,
 - ✅ **Multiple size variants** with proportional scaling
 - ✅ **Dark mode support** with CSS variables
 - ✅ **No JavaScript required** - pure CSS implementation
-- ✅ **Works with Tailwind CSS 4.1** and newer 4.x versions
+- ✅ **Works with Tailwind CSS v4** (element modifiers need 4.0.8 or newer)
 - ✅ **Low specificity** using CSS `:where()` pseudo-class
 - ✅ **Semantic HTML** styling with opt-out `.not-prose` class
 
