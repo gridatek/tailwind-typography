@@ -6,7 +6,10 @@ import { Component, input, ViewEncapsulation, ChangeDetectionStrategy } from '@a
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1>Typography Test Document</h1>
-    <p class="lead">This comprehensive document tests all typography elements supported by both tw-prose and @tailwindcss/typography plugins.</p>
+    <p class="lead">
+      This comprehensive document tests all typography elements supported by both tw-prose and
+      @tailwindcss/typography plugins.
+    </p>
 
     <h2>Headings</h2>
     <h1>Heading Level 1</h1>
@@ -17,16 +20,24 @@ import { Component, input, ViewEncapsulation, ChangeDetectionStrategy } from '@a
     <h6>Heading Level 6</h6>
 
     <h2>Paragraphs and Text Formatting</h2>
-    <p>This is a regular paragraph with <strong>bold text</strong>, <em>italic text</em>, <u>underlined text</u>, and <mark>highlighted text</mark>. You can also have <small>small text</small> and text with <sup>superscript</sup> and <sub>subscript</sub>.</p>
+    <p>
+      This is a regular paragraph with <strong>bold text</strong>, <em>italic text</em>,
+      <u>underlined text</u>, and <mark>highlighted text</mark>. You can also have
+      <small>small text</small> and text with <sup>superscript</sup> and <sub>subscript</sub>.
+    </p>
 
-    <p>Here's a paragraph with a <a href="#test">link to test</a> the link styling. Links should have proper hover states and visual distinction from regular text.</p>
+    <p>
+      Here's a paragraph with a <a href="#test">link to test</a> the link styling. Links should have
+      proper hover states and visual distinction from regular text.
+    </p>
 
     <h2>Lists</h2>
     <h3>Unordered List</h3>
     <ul>
       <li>First item in unordered list</li>
       <li>Second item with <strong>bold text</strong></li>
-      <li>Third item with nested list:
+      <li>
+        Third item with nested list:
         <ul>
           <li>Nested item 1</li>
           <li>Nested item 2</li>
@@ -39,7 +50,8 @@ import { Component, input, ViewEncapsulation, ChangeDetectionStrategy } from '@a
     <ol>
       <li>First numbered item</li>
       <li>Second numbered item</li>
-      <li>Third item with nested ordered list:
+      <li>
+        Third item with nested ordered list:
         <ol>
           <li>Nested numbered item 1</li>
           <li>Nested numbered item 2</li>
@@ -60,17 +72,28 @@ import { Component, input, ViewEncapsulation, ChangeDetectionStrategy } from '@a
 
     <h2>Blockquotes</h2>
     <blockquote>
-      <p>This is a blockquote with a single paragraph. Blockquotes are used to highlight quoted text or important information.</p>
+      <p>
+        This is a blockquote with a single paragraph. Blockquotes are used to highlight quoted text
+        or important information.
+      </p>
     </blockquote>
 
     <blockquote>
-      <p>This is a blockquote with multiple paragraphs. The first paragraph introduces the quote.</p>
-      <p>The second paragraph continues the quoted content and shows how multiple paragraphs are handled within blockquotes.</p>
+      <p>
+        This is a blockquote with multiple paragraphs. The first paragraph introduces the quote.
+      </p>
+      <p>
+        The second paragraph continues the quoted content and shows how multiple paragraphs are
+        handled within blockquotes.
+      </p>
       <cite>— Author Name, Source Title</cite>
     </blockquote>
 
     <h2>Code Examples</h2>
-    <p>Inline code can be written using <code>console.log('Hello, World!')</code> for JavaScript or <code>printf("Hello, World!")</code> for C.</p>
+    <p>
+      Inline code can be written using <code>console.log('Hello, World!')</code> for JavaScript or
+      <code>printf("Hello, World!")</code> for C.
+    </p>
 
     <h3>Code Blocks</h3>
     <pre><code>function fibonacci(n) {{ '{' }}
@@ -82,7 +105,10 @@ import { Component, input, ViewEncapsulation, ChangeDetectionStrategy } from '@a
 console.log(fibonacci(10)); // Output: 55</code></pre>
 
     <h3>Keyboard Input</h3>
-    <p>To save a file, press <kbd>Ctrl</kbd> + <kbd>S</kbd> on Windows or <kbd>Cmd</kbd> + <kbd>S</kbd> on Mac.</p>
+    <p>
+      To save a file, press <kbd>Ctrl</kbd> + <kbd>S</kbd> on Windows or <kbd>Cmd</kbd> +
+      <kbd>S</kbd> on Mac.
+    </p>
 
     <h2>Tables</h2>
     <table>
@@ -118,25 +144,30 @@ console.log(fibonacci(10)); // Output: 55</code></pre>
 
     <h2>Images and Media</h2>
     <figure>
-      <img src="https://picsum.photos/600/300" alt="Sample image for testing">
-      <figcaption>Figure 1: A sample image with caption to test image styling and figure elements.</figcaption>
+      <img src="https://picsum.photos/600/300" alt="Sample image for testing" />
+      <figcaption>
+        Figure 1: A sample image with caption to test image styling and figure elements.
+      </figcaption>
     </figure>
 
     <h2>Horizontal Rules</h2>
     <p>Content above the horizontal rule.</p>
-    <hr>
+    <hr />
     <p>Content below the horizontal rule.</p>
 
     <h2>Additional Text Elements</h2>
-    <p>This paragraph tests various inline elements: <abbr title="HyperText Markup Language">HTML</abbr> abbreviation,
-    <span class="time-element">January 1, 2024</span> time element, and
-    <span>generic span element</span>.</p>
+    <p>
+      This paragraph tests various inline elements:
+      <abbr title="HyperText Markup Language">HTML</abbr> abbreviation,
+      <span class="time-element">January 1, 2024</span> time element, and
+      <span>generic span element</span>.
+    </p>
 
     <address>
-      Contact Information:<br>
-      John Developer<br>
-      123 Code Street<br>
-      Tech City, TC 12345<br>
+      Contact Information:<br />
+      John Developer<br />
+      123 Code Street<br />
+      Tech City, TC 12345<br />
       Email: john@example.com
     </address>
 
@@ -146,7 +177,8 @@ console.log(fibonacci(10)); // Output: 55</code></pre>
       <p>This section tests how nested content is handled:</p>
       <ol>
         <li>First item with <strong>bold</strong> and <em>italic</em> text</li>
-        <li>Second item containing a blockquote:
+        <li>
+          Second item containing a blockquote:
           <blockquote>
             <p>Nested blockquote within a list item.</p>
           </blockquote>
@@ -157,11 +189,23 @@ console.log(fibonacci(10)); // Output: 55</code></pre>
     </div>
 
     <h2>Long Form Content</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+      laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
 
-    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p>
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+      pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+      mollit anim id est laborum.
+    </p>
 
-    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+    <p>
+      Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+      laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto
+      beatae vitae dicta sunt explicabo.
+    </p>
   `,
   host: {
     '[class]': 'cssClasses()',

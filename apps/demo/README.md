@@ -1,6 +1,6 @@
 # TW-Prose Demo
 
-A comparison demo application showcasing the differences between **tw-prose** (CSS-only) and **@tailwindcss/typography** (plugin-based) typography libraries in Angular 20.
+A comparison demo application showcasing the differences between **tw-prose** (CSS-only) and **@tailwindcss/typography** (plugin-based) typography libraries in Angular 22.
 
 ## 🚀 Features
 
@@ -13,7 +13,7 @@ A comparison demo application showcasing the differences between **tw-prose** (C
 
 ## 🛠️ Tech Stack
 
-- **Angular 20** - Standalone components with signals
+- **Angular 22** - Standalone components with signals
 - **Tailwind CSS v4** - Latest CSS framework
 - **tw-prose** - CSS-only typography library
 - **@tailwindcss/typography** - Official Tailwind typography plugin

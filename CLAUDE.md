@@ -102,11 +102,11 @@ The `index.css` file is organized as follows:
 
 - **Monorepo Structure**: Uses npm workspaces with `packages/*` and `apps/*` pattern
 - **Core Library**: `packages/tw-prose/index.css` is the published stylesheet
-- **Demo App**: Angular 20 application with Tailwind CSS v4 via `@tailwindcss/postcss` plugin
+- **Demo App**: Angular 22 application with Tailwind CSS v4 via `@tailwindcss/postcss` plugin
 - **Code Quality**: Husky pre-commit hooks run `lint-staged` for automatic Prettier formatting
 - **Styling Architecture**: Uses Tailwind v4's `@utility` directive instead of traditional CSS classes
 - **Theme System**: Leverages CSS custom properties with Tailwind v4 color variables (--color-gray-\*)
-- **Package Dependencies**: Angular demo app has independent dependencies including Angular CLI and Playwright
+- **Package Dependencies**: All dependencies, including those of the demo app, are declared in the root `package.json`. Add new ones there
 - **Migration Process**: Uses `docs/TYPOGRAPHY_MIGRATION.md` guide for converting official plugin styles to custom implementation
 
 ### Build Process

@@ -8,14 +8,18 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div [class.dark]="currentSettings().darkMode" class="bg-white dark:bg-gray-900 transition-colors pb-16">
+    <div
+      [class.dark]="currentSettings().darkMode"
+      class="bg-white dark:bg-gray-900 transition-colors pb-16"
+    >
       <div class="container mx-auto px-4 py-8">
         <header class="text-center mb-8">
           <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
             Typography Library Comparison
           </h1>
           <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Compare tw-prose (CSS-only) vs @tailwindcss/typography (plugin) with different sizes and themes
+            Compare tw-prose (CSS-only) vs @tailwindcss/typography (plugin) with different sizes and
+            themes
           </p>
         </header>
 
@@ -37,10 +41,12 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
               </div>
             </div>
 
-            <div id="tw-prose-container" data-testid="tw-prose-container" class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-white dark:bg-gray-800">
-              <app-prose-content
-                [cssClasses]="getTwProseClasses()"
-              />
+            <div
+              id="tw-prose-container"
+              data-testid="tw-prose-container"
+              class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-white dark:bg-gray-800"
+            >
+              <app-prose-content [cssClasses]="getTwProseClasses()" />
             </div>
           </div>
 
@@ -55,10 +61,12 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
               </div>
             </div>
 
-            <div id="tailwindcss-container" data-testid="tailwindcss-container" class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-white dark:bg-gray-800">
-              <app-prose-content
-                [cssClasses]="getTailwindTypographyClasses()"
-              />
+            <div
+              id="tailwindcss-container"
+              data-testid="tailwindcss-container"
+              class="border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-white dark:bg-gray-800"
+            >
+              <app-prose-content [cssClasses]="getTailwindTypographyClasses()" />
             </div>
           </div>
         </div>
@@ -70,23 +78,33 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
           </h2>
 
           <div class="overflow-x-auto">
-            <table class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+            <table
+              class="w-full bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700"
+            >
               <thead class="bg-gray-50 dark:bg-gray-700">
                 <tr>
-                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                  >
                     Feature
                   </th>
-                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                  >
                     tw-prose
                   </th>
-                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider"
+                  >
                     @tailwindcss/typography
                   </th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                 <tr>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100"
+                  >
                     Installation Type
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
@@ -97,7 +115,9 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
                   </td>
                 </tr>
                 <tr class="bg-gray-50 dark:bg-gray-700/50">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100"
+                  >
                     Compiled CSS
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
@@ -108,46 +128,70 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
                   </td>
                 </tr>
                 <tr>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100"
+                  >
                     Size Variants
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ base, sm, lg, xl, 2xl
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ base, sm, lg, xl, 2xl
                   </td>
                 </tr>
                 <tr class="bg-gray-50 dark:bg-gray-700/50">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100"
+                  >
                     Dark Mode
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ prose-invert
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ prose-invert
                   </td>
                 </tr>
                 <tr>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100"
+                  >
                     Element Modifiers
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ prose-headings:, prose-p:, etc.
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ prose-headings:, prose-p:, etc.
                   </td>
                 </tr>
                 <tr class="bg-gray-50 dark:bg-gray-700/50">
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100"
+                  >
                     Color Themes
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ grays (prose-slate, etc.) and @theme
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400"
+                  >
                     ✓ grays, prose-red, prose-blue, etc.
                   </td>
                 </tr>
