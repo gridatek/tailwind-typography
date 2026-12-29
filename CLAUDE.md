@@ -17,7 +17,6 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### Package Management
 
-- `npm run build --workspace=packages/tw-prose` - Build only the core library
 - `npm run start --workspace=apps/demo` - Start only the demo app (Angular serve)
 - `npm run update-demo-version` - Sync demo app version with tw-prose package version
 
@@ -25,7 +24,6 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 - `ng serve` - Start Angular development server at http://localhost:4200
 - `ng build` - Build the Angular demo app
-- `ng test` - Run unit tests with Karma
 - `ng generate component component-name` - Generate new Angular components
 
 ### Code Formatting
@@ -35,8 +33,7 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### Testing
 
-- `npm run test --workspace=apps/demo` - Run Angular unit tests with Karma
-- `npm run test:playwright --workspace=apps/demo` - Run Playwright e2e tests  
+- `npm run test:playwright --workspace=apps/demo` - Run Playwright e2e tests
 - `npm run test:playwright-ui --workspace=apps/demo` - Run Playwright tests with UI mode
 - `npm run test:playwright-headed --workspace=apps/demo` - Run Playwright tests in headed mode
 
@@ -51,8 +48,7 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### Key Files
 
-- `packages/tw-prose/index.css` - Source CSS file with all prose styling variants (871 lines)
-- `packages/tw-prose/dist/index.css` - Built/published CSS file (created during build)
+- `packages/tw-prose/index.css` - Source CSS file with all prose styling variants
 - `apps/demo/src/index.html` - Demo page showcasing all typography sizes
 - `apps/demo/src/app/` - Angular components and application logic
 
@@ -66,22 +62,21 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### CSS Structure
 
-The `index.css` file (871 lines) is organized using Tailwind v4's `@utility` directive as follows:
+The `index.css` file is organized using Tailwind v4's `@utility` directive as follows:
 
-1. **Base Prose Utility** (lines 8-627) - `@utility prose` with comprehensive styling for:
-   - CSS custom properties for light/dark theme variables (lines 10-47)
+1. **Base Prose Utility** - `@utility prose` with comprehensive styling for:
    - Typography elements (headings, paragraphs, links, lists, etc.)
    - Code blocks and inline code with syntax highlighting support
    - Tables, figures, and interactive elements
    - Block quotes, definition lists, and semantic HTML elements
 
 2. **Size Variants** - Each implemented using `@utility` directive:
-   - `@utility prose-sm` (lines 628-683) - Compact typography (0.875rem base)
-   - `@utility prose-lg` (lines 684-739) - Large typography (1.125rem base)
-   - `@utility prose-xl` (lines 740-795) - Extra large typography (1.25rem base)
-   - `@utility prose-2xl` (lines 796-852) - 2X large typography (1.5rem base)
+   - `@utility prose-sm` - Compact typography (0.875rem base)
+   - `@utility prose-lg` - Large typography (1.125rem base)
+   - `@utility prose-xl` - Extra large typography (1.25rem base)
+   - `@utility prose-2xl` - 2X large typography (1.5rem base)
 
-3. **Dark Mode Support** (lines 853-872) - `@utility prose-invert` that switches CSS variables for dark themes
+3. **Dark Mode Support** - `@utility prose-invert` that switches CSS variables for dark themes
 
 ### Styling Approach
 
@@ -93,25 +88,23 @@ The `index.css` file (871 lines) is organized using Tailwind v4's `@utility` dir
 ### Development Notes
 
 - **Monorepo Structure**: Uses npm workspaces with `packages/*` and `apps/*` pattern
-- **Core Library Build**: Simple Node.js script copies `index.css` to `dist/index.css` for publishing
+- **Core Library**: `packages/tw-prose/index.css` is the published stylesheet
 - **Demo App**: Angular 20.2.0 application with Tailwind CSS v4 via `@tailwindcss/postcss` plugin
 - **Code Quality**: Husky pre-commit hooks run `lint-staged` for automatic Prettier formatting
 - **Styling Architecture**: Uses Tailwind v4's `@utility` directive instead of traditional CSS classes
 - **Theme System**: Leverages CSS custom properties with Tailwind v4 color variables (--color-gray-\*)
-- **Package Dependencies**: Angular demo app has independent dependencies including Angular CLI and testing framework
+- **Package Dependencies**: Angular demo app has independent dependencies including Angular CLI and Playwright
 - **Migration Process**: Uses `docs/TYPOGRAPHY_MIGRATION.md` guide for converting official plugin styles to custom implementation
 
 ### Build Process
 
-- **Library**: `npm run build --workspace=packages/tw-prose` copies source to dist folder
 - **Demo**: Angular CLI build process (`ng build`) with Tailwind CSS v4 processing via PostCSS
-- **Publishing**: `prepublishOnly` script ensures dist folder exists before npm publish
+- **Publishing**: `.github/workflows/publish.yml` publishes `packages/tw-prose` to npm
 
 ### Testing
 
-- **Demo App**: Uses Karma test runner with Jasmine framework (`ng test`)
-- **Coverage**: Karma coverage reports available
-- **E2E**: Playwright testing framework for end-to-end tests (`npm run test:playwright --workspace=apps/demo`)
+- **E2E**: Playwright compares the computed styles of `prose` with the official `@tailwindcss/typography` plugin in the demo app (`npm run test:playwright --workspace=apps/demo`)
+- There are no unit tests
 
 ## Repository
 
@@ -125,4 +118,4 @@ The `index.css` file (871 lines) is organized using Tailwind v4's `@utility` dir
 Do what has been asked; nothing more, nothing less.
 NEVER create files unless they're absolutely necessary for achieving your goal.
 ALWAYS prefer editing an existing file to creating a new one.
-NEVER proactively create documentation files (*.md) or README files. Only create documentation files if explicitly requested by the User.
+NEVER proactively create documentation files (\*.md) or README files. Only create documentation files if explicitly requested by the User.
