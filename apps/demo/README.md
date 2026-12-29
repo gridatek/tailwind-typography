@@ -109,14 +109,14 @@ This project includes automatic deployment to Cloudflare Pages via GitHub Action
 
 ## 🏗️ Typography Libraries Comparison
 
-| Feature           | tw-prose                          | @tailwindcss/typography           |
-| ----------------- | --------------------------------- | --------------------------------- |
-| Installation      | CSS Import                        | Tailwind Plugin                   |
-| Bundle Size       | Smaller                           | Larger (more features)            |
-| Size Variants     | ✓ sm, lg, xl, 2xl                 | ✓ sm, lg, xl, 2xl                 |
-| Dark Mode         | ✓ prose-invert                    | ✓ Color variants                  |
-| Element Modifiers | ✓ prose-headings:, prose-p:, etc. | ✓ prose-headings:, prose-p:, etc. |
-| Color Themes      | ✓ with @theme                     | ✓ prose-red, prose-blue, etc.     |
+| Feature           | tw-prose                               | @tailwindcss/typography           |
+| ----------------- | -------------------------------------- | --------------------------------- |
+| Installation      | CSS Import                             | Tailwind Plugin                   |
+| Bundle Size       | Smaller                                | Larger (more features)            |
+| Size Variants     | ✓ sm, lg, xl, 2xl                      | ✓ sm, lg, xl, 2xl                 |
+| Dark Mode         | ✓ prose-invert                         | ✓ Color variants                  |
+| Element Modifiers | ✓ prose-headings:, prose-p:, etc.      | ✓ prose-headings:, prose-p:, etc. |
+| Color Themes      | ✓ greys (prose-slate, etc.) and @theme | ✓ prose-red, prose-blue, etc.     |
 
 ### Class Names
 
