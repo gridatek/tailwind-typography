@@ -111,6 +111,18 @@ Add the imports and required theme configuration to your CSS file:
 
 - `.prose-invert` - Dark theme colors (use with dark backgrounds)
 
+**Element modifiers:**
+
+Style one kind of element inside the prose block, for example `prose-headings:underline` or `prose-a:text-blue-600`:
+
+```html
+<article class="prose prose-headings:underline prose-a:text-blue-600 prose-a:hover:text-blue-500">
+  …
+</article>
+```
+
+Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`, `figcaption`, `strong`, `em`, `kbd`, `code`, `pre`, `ol`, `ul`, `li`, `dl`, `dt`, `dd`, `table`, `thead`, `tr`, `th`, `td`, `img`, `picture`, `video` and `hr`.
+
 ## Features
 
 - ✅ **Complete prose styling** for all HTML elements (headings, paragraphs, lists, tables, code, etc.)
@@ -129,20 +141,18 @@ Add the imports and required theme configuration to your CSS file:
 - Size variants: `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`
 - Dark mode support with `prose-invert`
 - CSS-only approach (no plugin required)
+- Element modifiers such as `prose-headings:{utility}` and `prose-p:{utility}`
 - Smaller bundle size
 
 **❌ What this doesn't include:**
 
-- Element-specific modifiers (`prose-headings:{utility}`, `prose-p:{utility}`, etc.)
 - Color variants (`prose-red`, `prose-blue`, etc.)
 - Advanced plugin-generated utilities
-- Prose color customization per element
 
 **When to use this:**
 
 - You want simple, beautiful typography without plugin complexity
 - You're using Tailwind CSS v4 and prefer CSS-only solutions
-- You don't need element-specific customization
 - You want a smaller bundle size
 
 ## Supported HTML Elements
