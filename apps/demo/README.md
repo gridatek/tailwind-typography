@@ -1,6 +1,6 @@
 # TW-Prose Demo
 
-A comparison demo application showcasing the differences between **tw-prose** (CSS-only) and **@tailwindcss/typography** (plugin-based) typography libraries in Angular 20.2.
+A comparison demo application showcasing the differences between **tw-prose** (CSS-only) and **@tailwindcss/typography** (plugin-based) typography libraries in Angular 20.
 
 ## 🚀 Features
 
@@ -13,7 +13,7 @@ A comparison demo application showcasing the differences between **tw-prose** (C
 
 ## 🛠️ Tech Stack
 
-- **Angular 20.2** - Standalone components with signals
+- **Angular 20** - Standalone components with signals
 - **Tailwind CSS v4** - Latest CSS framework
 - **tw-prose** - CSS-only typography library
 - **@tailwindcss/typography** - Official Tailwind typography plugin
@@ -56,9 +56,12 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running end-to-end tests
 
-End-to-end (e2e) tests use [Playwright](https://playwright.dev):
+End-to-end (e2e) tests use [Playwright](https://playwright.dev). They build the app, then compare tw-prose with the official plugin in Chromium, Firefox and WebKit:
 
 ```bash
+# Once, to download the browsers
+npx playwright install
+
 npm run test:playwright
 ```
 
@@ -99,19 +102,21 @@ This project includes automatic deployment to Cloudflare Pages via GitHub Action
 
 ## 🏗️ Typography Libraries Comparison
 
-| Feature           | tw-prose                               | @tailwindcss/typography           |
-| ----------------- | -------------------------------------- | --------------------------------- |
-| Installation      | CSS Import                             | Tailwind Plugin                   |
-| Bundle Size       | Smaller                                | Larger (more features)            |
-| Size Variants     | ✓ sm, lg, xl, 2xl                      | ✓ sm, lg, xl, 2xl                 |
-| Dark Mode         | ✓ prose-invert                         | ✓ Color variants                  |
-| Element Modifiers | ✓ prose-headings:, prose-p:, etc.      | ✓ prose-headings:, prose-p:, etc. |
-| Color Themes      | ✓ greys (prose-slate, etc.) and @theme | ✓ prose-red, prose-blue, etc.     |
+| Feature           | tw-prose                               | @tailwindcss/typography              |
+| ----------------- | -------------------------------------- | ------------------------------------ |
+| Installation      | CSS Import                             | Tailwind Plugin                      |
+| Compiled CSS      | About the same size                    | About the same size                  |
+| Size Variants     | ✓ sm, lg, xl, 2xl                      | ✓ sm, lg, xl, 2xl                    |
+| Dark Mode         | ✓ prose-invert                         | ✓ prose-invert                       |
+| Element Modifiers | ✓ prose-headings:, prose-p:, etc.      | ✓ prose-headings:, prose-p:, etc.    |
+| Color Themes      | ✓ grays (prose-slate, etc.) and @theme | ✓ grays, prose-red, prose-blue, etc. |
 
 ### Class Names
 
-- **tw-prose:** `prose`, `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`, `prose-invert`
-- **@tailwindcss/typography:** `legacy-prose`, `legacy-prose-sm`, `legacy-prose-lg`, `legacy-prose-xl`, `legacy-prose-2xl`, `legacy-prose-invert`
+The demo gives the official plugin the class name `legacy-prose`, so both libraries can be used on the same page.
+
+- **tw-prose:** `prose`, `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`, `prose-invert`, `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
+- **@tailwindcss/typography:** `legacy-prose`, `legacy-prose-sm`, `legacy-prose-lg`, `legacy-prose-xl`, `legacy-prose-2xl`, `legacy-prose-invert`, and the same pattern for color themes
 
 ## Additional Resources
 

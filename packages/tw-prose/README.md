@@ -21,9 +21,9 @@ Add the imports to your CSS file:
 @import 'tw-prose';
 ```
 
-### Customising colours
+### Customizing colors
 
-Every colour has a default. Override any of them in your own `@theme` block:
+Every color has a default. Override any of them in your own `@theme` block:
 
 ```css
 @theme {
@@ -34,7 +34,7 @@ Every colour has a default. Override any of them in your own `@theme` block:
 
 The `--tw-prose-invert-*` variables are the ones used by `prose-invert`. See the top of [`index.css`](https://github.com/gridatek/tailwind-typography/blob/main/packages/tw-prose/index.css) for the full list.
 
-To change colours for one part of the page only, set the variables on an element around the prose block:
+To change colors for one part of the page only, set the variables on an element around the prose block:
 
 ```css
 .blog-post {
@@ -99,9 +99,9 @@ To toggle dark mode with a `.dark` class instead of the system setting, also add
 - `.prose prose-xl` - Extra large typography
 - `.prose prose-2xl` - 2X large typography
 
-**Grey themes (use with `.prose`):**
+**Gray themes (use with `.prose`):**
 
-- `.prose prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral` and `prose-stone` - Match the grey used in your design. They also work with `prose-invert`.
+- `.prose prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral` and `prose-stone` - Match the gray used in your design. They also work with `prose-invert`.
 
 **Theme variants:**
 
@@ -121,7 +121,7 @@ Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`,
 
 ## Features
 
-- ✅ **Complete prose styling** for all HTML elements (headings, paragraphs, lists, tables, code, etc.)
+- ✅ **Complete prose styling** for headings, paragraphs, lists, tables, code and more
 - ✅ **Multiple size variants** with proportional scaling
 - ✅ **Dark mode support** with CSS variables
 - ✅ **No JavaScript required** - pure CSS implementation
@@ -135,36 +135,36 @@ Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`,
 
 - All core prose styling (headings, paragraphs, lists, tables, code blocks, blockquotes, etc.)
 - Size variants: `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`
-- Grey colour themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
+- Gray color themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
 - Dark mode support with `prose-invert`
 - CSS-only approach (no plugin required)
 - Element modifiers such as `prose-headings:{utility}` and `prose-p:{utility}`
-- Smaller bundle size
 
 **❌ What this doesn't include:**
 
-- Color variants (`prose-red`, `prose-blue`, etc.)
-- Advanced plugin-generated utilities
+- Link color themes (`prose-red`, `prose-blue`, etc.). Set `--tw-prose-links` instead
+- The plugin options, such as a custom `className`
 
 **When to use this:**
 
 - You want simple, beautiful typography without plugin complexity
 - You're using Tailwind CSS v4 and prefer CSS-only solutions
-- You want a smaller bundle size
 
 ## Supported HTML Elements
 
-This library styles all standard prose elements:
+This library styles the same elements as the official plugin:
 
-- **Headings:** `h1`, `h2`, `h3`, `h4`, `h5`, `h6`
-- **Text:** `p`, `strong`, `em`, `small`, `mark`, `sub`, `sup`
+- **Headings:** `h1`, `h2`, `h3`, `h4`
+- **Text:** `p`, `strong`, and any element with the `lead` class
 - **Lists:** `ul`, `ol`, `li`, `dl`, `dt`, `dd`
 - **Links:** `a`
 - **Code:** `code`, `pre`, `kbd`
-- **Quotes:** `blockquote`, `cite`
-- **Tables:** `table`, `thead`, `tbody`, `tr`, `th`, `td`
-- **Media:** `img`, `figure`, `figcaption`
-- **Other:** `hr`, and more
+- **Quotes:** `blockquote`
+- **Tables:** `table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`
+- **Media:** `img`, `picture`, `video`, `figure`, `figcaption`
+- **Other:** `hr`
+
+Other elements, such as `h5`, `h6`, `em`, `small` and `mark`, keep Tailwind's base styles.
 
 ## Important Usage Notes
 

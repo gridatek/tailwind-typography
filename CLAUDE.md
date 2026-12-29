@@ -12,7 +12,7 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 - `npm install` - Install all workspace dependencies
 - `npm run dev` - Start the demo app development server (Angular)
-- `npm run build` - Build all packages and apps
+- `npm run build` - Build the demo app (the library has no build step)
 - `npm run format` - Format all files with Prettier
 
 ### Package Management
@@ -50,8 +50,12 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### Key Files
 
-- `packages/tw-prose/index.css` - Source CSS file with all prose styling variants
-- `apps/demo/src/index.html` - Demo page showcasing all typography sizes
+- `packages/tw-prose/src/styles.mjs` - Source of all prose styles
+- `packages/tw-prose/scripts/generate.mjs` - Generates `index.css` from the source
+- `packages/tw-prose/index.css` - Generated and published stylesheet, do not edit
+- `packages/tw-prose/test/` - Library tests
+- `apps/demo/src/app/components/prose-content.component.ts` - Sample content used to compare both libraries
+- `apps/demo/e2e/` - Playwright tests
 - `apps/demo/src/app/` - Angular components and application logic
 
 ### Reference Files
@@ -66,13 +70,13 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 The `index.css` file is organized as follows:
 
-1. **Default Colours** - `@theme default` block with the `--tw-prose-*` variables. A regular `@theme` in the user's CSS overrides them, so do not set them inside `@utility prose`
+1. **Default Colors** - `@theme default` block with the `--tw-prose-*` variables. A regular `@theme` in the user's CSS overrides them, so do not set them inside `@utility prose`
 
 2. **Base Prose Utility** - `@utility prose` with comprehensive styling for:
    - Typography elements (headings, paragraphs, links, lists, etc.)
-   - Code blocks and inline code with syntax highlighting support
-   - Tables, figures, and interactive elements
-   - Block quotes, definition lists, and semantic HTML elements
+   - Code blocks, inline code and `kbd`
+   - Tables, figures, images and videos
+   - Block quotes and definition lists
 
 3. **Size Variants** - Each implemented using `@utility` directive:
    - `@utility prose-sm` - Compact typography (0.875rem base)
@@ -80,7 +84,7 @@ The `index.css` file is organized as follows:
    - `@utility prose-xl` - Extra large typography (1.25rem base)
    - `@utility prose-2xl` - 2X large typography (1.5rem base)
 
-4. **Grey Themes** - `prose-slate`, `prose-gray`, `prose-zinc`, `prose-neutral` and `prose-stone`, which only set the colour variables
+4. **Gray Themes** - `prose-slate`, `prose-gray`, `prose-zinc`, `prose-neutral` and `prose-stone`, which only set the color variables
 
 5. **Dark Mode Support** - `@utility prose-invert` that switches CSS variables for dark themes
 
@@ -91,14 +95,14 @@ The `index.css` file is organized as follows:
 - `index.css` is generated: edit `packages/tw-prose/src/styles.mjs`, then run `npm run generate`
 - Uses CSS `:where()` pseudo-class with `not-prose` exclusions
 - Maintains semantic HTML styling while providing opt-out mechanisms
-- All measurements use relative units (em) for scalability
+- Font sizes and spacing use relative units (em) for scalability; the base font size comes from `--text-*`
 - Follows Tailwind's design system principles
 
 ### Development Notes
 
 - **Monorepo Structure**: Uses npm workspaces with `packages/*` and `apps/*` pattern
 - **Core Library**: `packages/tw-prose/index.css` is the published stylesheet
-- **Demo App**: Angular 20.2.0 application with Tailwind CSS v4 via `@tailwindcss/postcss` plugin
+- **Demo App**: Angular 20 application with Tailwind CSS v4 via `@tailwindcss/postcss` plugin
 - **Code Quality**: Husky pre-commit hooks run `lint-staged` for automatic Prettier formatting
 - **Styling Architecture**: Uses Tailwind v4's `@utility` directive instead of traditional CSS classes
 - **Theme System**: Leverages CSS custom properties with Tailwind v4 color variables (--color-gray-\*)
@@ -108,12 +112,13 @@ The `index.css` file is organized as follows:
 ### Build Process
 
 - **Demo**: Angular CLI build process (`ng build`) with Tailwind CSS v4 processing via PostCSS
-- **Publishing**: `.github/workflows/publish.yml` publishes `packages/tw-prose` to npm
+- **Publishing**: `.github/workflows/publish.yml` publishes `packages/tw-prose` to npm when a `v*` tag is pushed
+- **Demo deployment**: `.github/workflows/deploy.yml` deploys the demo on every push to `main`
 
 ### Testing
 
-- **E2E**: Playwright compares the computed styles of `prose` with the official `@tailwindcss/typography` plugin in the demo app (`npm run test:playwright --workspace=apps/demo`)
-- **Library**: Node tests compile `index.css` with Tailwind, and compare the modifiers and grey themes with the official plugin (`npm test`)
+- **E2E**: Playwright compares the computed styles of `prose` with the official `@tailwindcss/typography` plugin in Chromium, Firefox and WebKit, against the production build of the demo app (`npm run test:playwright --workspace=apps/demo`)
+- **Library**: Node tests compile `index.css` with Tailwind, and compare the modifiers and gray themes with the official plugin (`npm test`)
 
 ## Repository
 

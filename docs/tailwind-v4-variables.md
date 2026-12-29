@@ -1,13 +1,16 @@
 # Tailwind CSS v4 - Complete CSS Variables List
 
-This is the complete list of all default CSS variables (theme variables) available in Tailwind CSS v4.
+This is the complete list of all default CSS variables (theme variables) available in Tailwind CSS v4 (checked against 4.1.17).
 
 ## Font Families
 
 ```css
---font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
---font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
---font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+--font-sans:
+  ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+  'Noto Color Emoji';
+--font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+--font-mono:
+  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 ```
 
 ## Colors - Red
@@ -348,6 +351,7 @@ This is the complete list of all default CSS variables (theme variables) availab
 --color-stone-700: oklch(37.4% 0.01 67.558);
 --color-stone-800: oklch(26.8% 0.007 34.298);
 --color-stone-900: oklch(21.6% 0.006 56.043);
+--color-stone-950: oklch(14.7% 0.004 49.25);
 ```
 
 ## Basic Colors
@@ -506,6 +510,81 @@ This is the complete list of all default CSS variables (theme variables) availab
 ```css
 --text-shadow-2xs: 0px 1px 0px rgb(0 0 0 / 0.15);
 --text-shadow-xs: 0px 1px 1px rgb(0 0 0 / 0.2);
---text-shadow-sm: 0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075);
---text-shadow-m
+--text-shadow-sm:
+  0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075);
+--text-shadow-md:
+  0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1);
+--text-shadow-lg:
+  0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1);
+```
+
+## Easing
+
+```css
+--ease-in: cubic-bezier(0.4, 0, 1, 1);
+--ease-out: cubic-bezier(0, 0, 0.2, 1);
+--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+```
+
+## Animations
+
+```css
+--animate-spin: spin 1s linear infinite;
+--animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+--animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+--animate-bounce: bounce 1s infinite;
+```
+
+## Blur
+
+```css
+--blur-xs: 4px;
+--blur-sm: 8px;
+--blur-md: 12px;
+--blur-lg: 16px;
+--blur-xl: 24px;
+--blur-2xl: 40px;
+--blur-3xl: 64px;
+```
+
+## Perspective
+
+```css
+--perspective-dramatic: 100px;
+--perspective-near: 300px;
+--perspective-normal: 500px;
+--perspective-midrange: 800px;
+--perspective-distant: 1200px;
+```
+
+## Aspect Ratio
+
+```css
+--aspect-video: 16 / 9;
+```
+
+## Defaults
+
+```css
+--default-transition-duration: 150ms;
+--default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+--default-font-family: --theme(--font-sans, initial);
+--default-font-feature-settings: --theme(--font-sans--font-feature-settings, initial);
+--default-font-variation-settings: --theme(--font-sans--font-variation-settings, initial);
+--default-mono-font-family: --theme(--font-mono, initial);
+--default-mono-font-feature-settings: --theme(--font-mono--font-feature-settings, initial);
+--default-mono-font-variation-settings: --theme(--font-mono--font-variation-settings, initial);
+```
+
+## Deprecated
+
+Kept by Tailwind for compatibility with v3.
+
+```css
+--blur: 8px;
+--shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+--shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+--drop-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 1px 1px rgb(0 0 0 / 0.06);
+--radius: 0.25rem;
+--max-width-prose: 65ch;
 ```
