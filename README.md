@@ -126,6 +126,9 @@ npm install
 # Start demo server
 npm run dev
 
+# Regenerate packages/tw-prose/index.css after editing src/styles.mjs
+npm run generate
+
 # Build all packages
 npm run build
 

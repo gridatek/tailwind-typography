@@ -42,6 +42,7 @@
     "test": "node --test \"packages/tw-prose/test/*.test.mjs\"",
     "format": "prettier --write .",
     "update-demo-version": "npm run update-version --workspace=apps/demo",
+    "generate": "node packages/tw-prose/scripts/generate.mjs",
     "test:playwright": "npm run test:playwright --workspace=apps/demo"
   }
 }
