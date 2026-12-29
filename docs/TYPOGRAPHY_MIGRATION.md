@@ -214,9 +214,7 @@ Create separate `@utility` directives for each size:
 ```
 packages/tw-prose/
 ├── index.css          # Main implementation file
-├── package.json       # Package configuration
-└── dist/
-    └── index.css      # Built version (copy of index.css)
+└── package.json       # Package configuration
 ```
 
 This migration process ensures our `tw-prose` package provides complete feature parity with the official Tailwind Typography plugin while being fully compatible with Tailwind CSS v4.
