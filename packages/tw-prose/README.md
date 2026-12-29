@@ -82,6 +82,10 @@ To toggle dark mode with a `.dark` class instead of the system setting, also add
 - `.prose prose-xl` - Extra large typography
 - `.prose prose-2xl` - 2X large typography
 
+**Grey themes (use with `.prose`):**
+
+- `.prose prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral` and `prose-stone` - Match the grey used in your design. They also work with `prose-invert`.
+
 **Theme variants:**
 
 - `.prose-invert` - Dark theme colors (use with dark backgrounds)
@@ -114,6 +118,7 @@ Available for `headings`, `h1`–`h6`, `p`, `a`, `lead`, `blockquote`, `figure`,
 
 - All core prose styling (headings, paragraphs, lists, tables, code blocks, blockquotes, etc.)
 - Size variants: `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`
+- Grey colour themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
 - Dark mode support with `prose-invert`
 - CSS-only approach (no plugin required)
 - Element modifiers such as `prose-headings:{utility}` and `prose-p:{utility}`

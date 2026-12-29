@@ -145,7 +145,7 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
                     Color Themes
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
-                    ✓ with @theme
+                    ✓ greys (prose-slate, etc.) and @theme
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
                     ✓ prose-red, prose-blue, etc.
