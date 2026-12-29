@@ -4,8 +4,7 @@
   "description": "CSS-only version of Tailwind Typography plugin (v4) with all prose variants",
   "main": "index.css",
   "files": [
-    "index.css",
-    "dist/index.css"
+    "index.css"
   ],
   "repository": {
     "type": "git",
@@ -24,9 +23,5 @@
   "bugs": {
     "url": "https://github.com/gridatek/tailwind-typography/issues"
   },
-  "homepage": "https://github.com/gridatek/tailwind-typography#readme",
-  "scripts": {
-    "build": "node -e \"const fs = require('fs'); fs.mkdirSync('dist', {recursive: true}); fs.copyFileSync('index.css', 'dist/index.css');\"",
-    "prepublishOnly": "npm run build"
-  }
+  "homepage": "https://github.com/gridatek/tailwind-typography#readme"
 }

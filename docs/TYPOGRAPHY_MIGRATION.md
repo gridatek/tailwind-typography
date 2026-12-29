@@ -81,7 +81,7 @@ Transform standard CSS selectors to `@utility` directive format:
 
 ```css
 @utility prose {
-  & :where(h1):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  & :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     color: var(--tw-prose-headings);
     font-size: var(--text-4xl);
     font-weight: var(--font-weight-extrabold);
@@ -118,7 +118,7 @@ Create separate `@utility` directives for each size:
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
 
-  & :where(h1):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  & :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
     font-size: var(--text-3xl);
     /* ... adjusted sizes */
   }
@@ -214,9 +214,7 @@ Create separate `@utility` directives for each size:
 ```
 packages/tw-prose/
 ├── index.css          # Main implementation file
-├── package.json       # Package configuration
-└── dist/
-    └── index.css      # Built version (copy of index.css)
+└── package.json       # Package configuration
 ```
 
 This migration process ensures our `tw-prose` package provides complete feature parity with the official Tailwind Typography plugin while being fully compatible with Tailwind CSS v4.
