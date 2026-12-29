@@ -53,7 +53,7 @@ import { TW_PROSE_VERSION } from '../constants/version';
               <li>✓ Dark mode support with prose-invert</li>
               <li>✓ Tailwind CSS v4 @utility directive compatible</li>
               <li>✓ Drop-in replacement for @tailwindcss/typography</li>
-              <li>✓ Smaller bundle size</li>
+              <li>✓ Element modifiers and gray themes</li>
             </ul>
           </div>
 
