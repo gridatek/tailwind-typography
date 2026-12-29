@@ -141,6 +141,19 @@ npm run build
 npm run format
 ```
 
+### Releasing
+
+Pushing a version tag publishes the package to npm and creates a GitHub release:
+
+```bash
+npm version patch --workspace=packages/tw-prose
+git commit -am "release: v0.0.11"
+git tag v0.0.11
+git push origin main v0.0.11
+```
+
+The tag must match the version in `packages/tw-prose/package.json`. Release notes are generated from pull request titles, so give them descriptive names such as `fix: …` or `feat: …`.
+
 ## License
 
 MIT
