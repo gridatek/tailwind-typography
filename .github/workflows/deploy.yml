@@ -2,12 +2,8 @@ name: Deploy to Cloudflare Pages
 
 on:
   workflow_dispatch:
-#  push:
-#    branches:
-#      - main
-#  pull_request:
-#    branches:
-#      - main
+  push:
+    branches: [main]
 
 jobs:
   deploy:
@@ -30,11 +26,8 @@ jobs:
         run: npm run build
 
       - name: Publish to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: tailwind-typography-demo
-          directory: apps/demo/dist/demo/browser
-          # Optional: Set up custom domain
-          # gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy apps/demo/dist/demo/browser --project-name=tailwind-typography-demo
