@@ -98,13 +98,13 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
                 </tr>
                 <tr class="bg-gray-50 dark:bg-gray-700/50">
                   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
-                    Bundle Size
-                  </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
-                    Smaller
+                    Compiled CSS
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                    Larger (more features)
+                    About the same size
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                    About the same size
                   </td>
                 </tr>
                 <tr>
@@ -126,7 +126,7 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
                     ✓ prose-invert
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
-                    ✓ prose-invert and Color variants
+                    ✓ prose-invert
                   </td>
                 </tr>
                 <tr>
@@ -145,10 +145,10 @@ import { ProseSelectorComponent, type ProseSettings } from './prose-selector.com
                     Color Themes
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
-                    ✓ greys (prose-slate, etc.) and @theme
+                    ✓ grays (prose-slate, etc.) and @theme
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 dark:text-green-400">
-                    ✓ prose-red, prose-blue, etc.
+                    ✓ grays, prose-red, prose-blue, etc.
                   </td>
                 </tr>
               </tbody>
