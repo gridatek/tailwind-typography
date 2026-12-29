@@ -12,26 +12,5 @@
     "preview": "node scripts/preview.js",
     "update-version": "node scripts/update-version.js"
   },
-  "private": true,
-  "dependencies": {
-    "@angular/common": "^20.3.36",
-    "@angular/compiler": "^20.3.36",
-    "@angular/core": "^20.3.36",
-    "@angular/forms": "^20.3.36",
-    "@angular/platform-browser": "^20.3.36",
-    "@angular/router": "^20.3.36",
-    "@tailwindcss/postcss": "^4.3.5",
-    "postcss": "^8.5.35",
-    "rxjs": "~7.8.2",
-    "tailwindcss": "^4.3.5",
-    "tslib": "^2.9.1"
-  },
-  "devDependencies": {
-    "@angular/build": "^20.3.43",
-    "@angular/cli": "^20.3.43",
-    "@angular/compiler-cli": "^20.3.36",
-    "@playwright/test": "^1.66.1",
-    "@tailwindcss/typography": "^0.5.20",
-    "typescript": "~5.9.3"
-  }
+  "private": true
 }
