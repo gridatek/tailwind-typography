@@ -33,6 +33,7 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### Testing
 
+- `npm test` - Run the library tests in `packages/tw-prose/test/`
 - `npm run test:playwright --workspace=apps/demo` - Run Playwright e2e tests
 - `npm run test:playwright-ui --workspace=apps/demo` - Run Playwright tests with UI mode
 - `npm run test:playwright-headed --workspace=apps/demo` - Run Playwright tests in headed mode
@@ -62,21 +63,27 @@ This is a CSS-only implementation of the Tailwind Typography plugin for Tailwind
 
 ### CSS Structure
 
-The `index.css` file is organized using Tailwind v4's `@utility` directive as follows:
+The `index.css` file is organized as follows:
 
-1. **Base Prose Utility** - `@utility prose` with comprehensive styling for:
+1. **Default Colours** - `@theme default` block with the `--tw-prose-*` variables. A regular `@theme` in the user's CSS overrides them, so do not set them inside `@utility prose`
+
+2. **Base Prose Utility** - `@utility prose` with comprehensive styling for:
    - Typography elements (headings, paragraphs, links, lists, etc.)
    - Code blocks and inline code with syntax highlighting support
    - Tables, figures, and interactive elements
    - Block quotes, definition lists, and semantic HTML elements
 
-2. **Size Variants** - Each implemented using `@utility` directive:
+3. **Size Variants** - Each implemented using `@utility` directive:
    - `@utility prose-sm` - Compact typography (0.875rem base)
    - `@utility prose-lg` - Large typography (1.125rem base)
    - `@utility prose-xl` - Extra large typography (1.25rem base)
    - `@utility prose-2xl` - 2X large typography (1.5rem base)
 
-3. **Dark Mode Support** - `@utility prose-invert` that switches CSS variables for dark themes
+4. **Grey Themes** - `prose-slate`, `prose-gray`, `prose-zinc`, `prose-neutral` and `prose-stone`, which only set the colour variables
+
+5. **Dark Mode Support** - `@utility prose-invert` that switches CSS variables for dark themes
+
+6. **Element Modifiers** - `@custom-variant` rules such as `prose-headings` and `prose-a`
 
 ### Styling Approach
 
@@ -104,7 +111,7 @@ The `index.css` file is organized using Tailwind v4's `@utility` directive as fo
 ### Testing
 
 - **E2E**: Playwright compares the computed styles of `prose` with the official `@tailwindcss/typography` plugin in the demo app (`npm run test:playwright --workspace=apps/demo`)
-- There are no unit tests
+- **Library**: Node tests compile `index.css` with Tailwind, and compare the modifiers and grey themes with the official plugin (`npm test`)
 
 ## Repository
 
