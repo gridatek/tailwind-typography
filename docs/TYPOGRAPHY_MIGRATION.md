@@ -91,23 +91,23 @@ Transform standard CSS selectors to `@utility` directive format:
 
 ### Step 4: Implement CSS Variables System
 
-Create CSS custom properties for theming:
+Define the default colours in a `@theme default` block, so users can override them in their own `@theme`:
 
 ```css
-@utility prose {
+@theme default {
   /* Light theme variables */
-  --tw-prose-body: #374151;
-  --tw-prose-headings: #111827;
-  --tw-prose-lead: #4b5563;
-  --tw-prose-links: #111827;
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-headings: var(--color-gray-900);
   /* ... more variables */
 
-  /* Dark theme variables */
-  --tw-prose-invert-body: #d1d5db;
-  --tw-prose-invert-headings: #fff;
+  /* Dark theme variables, used by prose-invert */
+  --tw-prose-invert-body: var(--color-gray-300);
+  --tw-prose-invert-headings: var(--color-white);
   /* ... more invert variables */
 }
 ```
+
+Do not define them inside `@utility prose`: a value set there wins over the user's `@theme`.
 
 ### Step 5: Handle Size Variants
 
