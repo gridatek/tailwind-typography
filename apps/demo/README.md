@@ -82,7 +82,7 @@ This project includes automatic deployment to Cloudflare Pages via GitHub Action
    - Go to [Cloudflare Dashboard](https://dash.cloudflare.com/)
    - Navigate to Pages → Create a project
    - Choose "Direct Upload" or connect your GitHub repository
-   - Set project name to `tw-prose-demo`
+   - Set project name to `tailwind-typography-demo`
 
 2. **Get your Cloudflare credentials:**
    - **API Token:** Go to "My Profile" → "API Tokens" → "Create Token"
@@ -98,16 +98,14 @@ This project includes automatic deployment to Cloudflare Pages via GitHub Action
 
 ### Deployment Process
 
-The deployment happens automatically:
-
-- **On push to `main` branch:** Deploys to production
-- **On pull request:** Creates preview deployment
+- **On push to `main` branch:** Deploys to production automatically
+- **Manually:** Run the "Deploy to Cloudflare Pages" workflow from the Actions tab
 
 ### Build Configuration
 
 - **Build command:** `npm run build`
-- **Build output directory:** `dist/tw-prose-demo/browser`
-- **Node.js version:** 20
+- **Build output directory:** `dist/demo/browser`
+- **Node.js version:** 22
 
 ## 🏗️ Typography Libraries Comparison
 

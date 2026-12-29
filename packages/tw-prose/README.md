@@ -2,6 +2,8 @@
 
 CSS-only version of Tailwind Typography plugin for Tailwind CSS v4 with all prose variants.
 
+**[Live demo](https://tailwind-typography-demo.pages.dev/)** – side-by-side comparison with the official plugin
+
 ## Installation
 
 ```bash
