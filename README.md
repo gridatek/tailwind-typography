@@ -88,6 +88,10 @@ Then use in your HTML:
 - `.prose prose-xl` - Extra large typography
 - `.prose prose-2xl` - 2X large typography
 
+**Grey themes (use with `.prose`):**
+
+- `.prose prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral` and `prose-stone` - Match the grey used in your design. They also work with `prose-invert`.
+
 **Dark mode:**
 
 - `.prose-invert` - Dark theme variant (or use with CSS `dark:` classes)
@@ -108,6 +112,7 @@ Then use in your HTML:
 
 - All core prose styling (headings, paragraphs, lists, tables, code blocks, etc.)
 - Size variants: `prose-sm`, `prose-lg`, `prose-xl`, `prose-2xl`
+- Grey colour themes: `prose-gray`, `prose-slate`, `prose-zinc`, `prose-neutral`, `prose-stone`
 - Dark mode support with `prose-invert`
 - CSS-only approach (no plugin required)
 
