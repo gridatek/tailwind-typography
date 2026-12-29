@@ -3,6 +3,48 @@
    Compatible with @utility directives and Tailwind v4 variables
    =================================================================== */
 
+/* Default colours. A regular @theme block in the user's CSS overrides them. */
+@theme default {
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-headings: var(--color-gray-900);
+  --tw-prose-lead: var(--color-gray-600);
+  --tw-prose-links: var(--color-gray-900);
+  --tw-prose-bold: var(--color-gray-900);
+  --tw-prose-counters: var(--color-gray-500);
+  --tw-prose-bullets: var(--color-gray-400);
+  --tw-prose-hr: var(--color-gray-200);
+  --tw-prose-quotes: var(--color-gray-900);
+  --tw-prose-quote-borders: var(--color-gray-200);
+  --tw-prose-captions: var(--color-gray-500);
+  --tw-prose-kbd: var(--color-gray-900);
+  --tw-prose-kbd-shadows: var(--color-gray-900);
+  --tw-prose-code: var(--color-gray-900);
+  --tw-prose-pre-code: var(--color-gray-200);
+  --tw-prose-pre-bg: var(--color-gray-800);
+  --tw-prose-th-borders: var(--color-gray-300);
+  --tw-prose-td-borders: var(--color-gray-200);
+
+  /* Used by prose-invert */
+  --tw-prose-invert-body: var(--color-gray-300);
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-gray-400);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-gray-400);
+  --tw-prose-invert-bullets: var(--color-gray-600);
+  --tw-prose-invert-hr: var(--color-gray-700);
+  --tw-prose-invert-quotes: var(--color-gray-100);
+  --tw-prose-invert-quote-borders: var(--color-gray-700);
+  --tw-prose-invert-captions: var(--color-gray-400);
+  --tw-prose-invert-kbd: var(--color-white);
+  --tw-prose-invert-kbd-shadows: var(--color-white);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-gray-300);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --tw-prose-invert-th-borders: var(--color-gray-600);
+  --tw-prose-invert-td-borders: var(--color-gray-700);
+}
+
 @utility prose {
   color: var(--tw-prose-body);
   max-width: 65ch;
@@ -219,8 +261,8 @@
     font-family: inherit;
     color: var(--tw-prose-kbd);
     box-shadow:
-      0 0 0 1px oklch(from var(--tw-prose-kbd-shadows) l c h / 10%),
-      0 3px 0 oklch(from var(--tw-prose-kbd-shadows) l c h / 10%);
+      0 0 0 1px color-mix(in oklab, var(--tw-prose-kbd-shadows) 10%, transparent),
+      0 3px 0 color-mix(in oklab, var(--tw-prose-kbd-shadows) 10%, transparent);
     font-size: 0.875em;
     border-radius: 0.3125rem;
     padding-top: 0.1875em;
@@ -1555,6 +1597,202 @@
   }
 }
 
+/* Grey colour themes */
+@utility prose-slate {
+  --tw-prose-body: var(--color-slate-700);
+  --tw-prose-headings: var(--color-slate-900);
+  --tw-prose-lead: var(--color-slate-600);
+  --tw-prose-links: var(--color-slate-900);
+  --tw-prose-bold: var(--color-slate-900);
+  --tw-prose-counters: var(--color-slate-500);
+  --tw-prose-bullets: var(--color-slate-300);
+  --tw-prose-hr: var(--color-slate-200);
+  --tw-prose-quotes: var(--color-slate-900);
+  --tw-prose-quote-borders: var(--color-slate-200);
+  --tw-prose-captions: var(--color-slate-500);
+  --tw-prose-kbd: var(--color-slate-900);
+  --tw-prose-kbd-shadows: var(--color-slate-900);
+  --tw-prose-code: var(--color-slate-900);
+  --tw-prose-pre-code: var(--color-slate-200);
+  --tw-prose-pre-bg: var(--color-slate-800);
+  --tw-prose-th-borders: var(--color-slate-300);
+  --tw-prose-td-borders: var(--color-slate-200);
+  --tw-prose-invert-body: var(--color-slate-300);
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-slate-400);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-slate-400);
+  --tw-prose-invert-bullets: var(--color-slate-600);
+  --tw-prose-invert-hr: var(--color-slate-700);
+  --tw-prose-invert-quotes: var(--color-slate-100);
+  --tw-prose-invert-quote-borders: var(--color-slate-700);
+  --tw-prose-invert-captions: var(--color-slate-400);
+  --tw-prose-invert-kbd: var(--color-white);
+  --tw-prose-invert-kbd-shadows: var(--color-white);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-slate-300);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --tw-prose-invert-th-borders: var(--color-slate-600);
+  --tw-prose-invert-td-borders: var(--color-slate-700);
+}
+
+@utility prose-gray {
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-headings: var(--color-gray-900);
+  --tw-prose-lead: var(--color-gray-600);
+  --tw-prose-links: var(--color-gray-900);
+  --tw-prose-bold: var(--color-gray-900);
+  --tw-prose-counters: var(--color-gray-500);
+  --tw-prose-bullets: var(--color-gray-300);
+  --tw-prose-hr: var(--color-gray-200);
+  --tw-prose-quotes: var(--color-gray-900);
+  --tw-prose-quote-borders: var(--color-gray-200);
+  --tw-prose-captions: var(--color-gray-500);
+  --tw-prose-kbd: var(--color-gray-900);
+  --tw-prose-kbd-shadows: var(--color-gray-900);
+  --tw-prose-code: var(--color-gray-900);
+  --tw-prose-pre-code: var(--color-gray-200);
+  --tw-prose-pre-bg: var(--color-gray-800);
+  --tw-prose-th-borders: var(--color-gray-300);
+  --tw-prose-td-borders: var(--color-gray-200);
+  --tw-prose-invert-body: var(--color-gray-300);
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-gray-400);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-gray-400);
+  --tw-prose-invert-bullets: var(--color-gray-600);
+  --tw-prose-invert-hr: var(--color-gray-700);
+  --tw-prose-invert-quotes: var(--color-gray-100);
+  --tw-prose-invert-quote-borders: var(--color-gray-700);
+  --tw-prose-invert-captions: var(--color-gray-400);
+  --tw-prose-invert-kbd: var(--color-white);
+  --tw-prose-invert-kbd-shadows: var(--color-white);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-gray-300);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --tw-prose-invert-th-borders: var(--color-gray-600);
+  --tw-prose-invert-td-borders: var(--color-gray-700);
+}
+
+@utility prose-zinc {
+  --tw-prose-body: var(--color-zinc-700);
+  --tw-prose-headings: var(--color-zinc-900);
+  --tw-prose-lead: var(--color-zinc-600);
+  --tw-prose-links: var(--color-zinc-900);
+  --tw-prose-bold: var(--color-zinc-900);
+  --tw-prose-counters: var(--color-zinc-500);
+  --tw-prose-bullets: var(--color-zinc-300);
+  --tw-prose-hr: var(--color-zinc-200);
+  --tw-prose-quotes: var(--color-zinc-900);
+  --tw-prose-quote-borders: var(--color-zinc-200);
+  --tw-prose-captions: var(--color-zinc-500);
+  --tw-prose-kbd: var(--color-zinc-900);
+  --tw-prose-kbd-shadows: var(--color-zinc-900);
+  --tw-prose-code: var(--color-zinc-900);
+  --tw-prose-pre-code: var(--color-zinc-200);
+  --tw-prose-pre-bg: var(--color-zinc-800);
+  --tw-prose-th-borders: var(--color-zinc-300);
+  --tw-prose-td-borders: var(--color-zinc-200);
+  --tw-prose-invert-body: var(--color-zinc-300);
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-zinc-400);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-zinc-400);
+  --tw-prose-invert-bullets: var(--color-zinc-600);
+  --tw-prose-invert-hr: var(--color-zinc-700);
+  --tw-prose-invert-quotes: var(--color-zinc-100);
+  --tw-prose-invert-quote-borders: var(--color-zinc-700);
+  --tw-prose-invert-captions: var(--color-zinc-400);
+  --tw-prose-invert-kbd: var(--color-white);
+  --tw-prose-invert-kbd-shadows: var(--color-white);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-zinc-300);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --tw-prose-invert-th-borders: var(--color-zinc-600);
+  --tw-prose-invert-td-borders: var(--color-zinc-700);
+}
+
+@utility prose-neutral {
+  --tw-prose-body: var(--color-neutral-700);
+  --tw-prose-headings: var(--color-neutral-900);
+  --tw-prose-lead: var(--color-neutral-600);
+  --tw-prose-links: var(--color-neutral-900);
+  --tw-prose-bold: var(--color-neutral-900);
+  --tw-prose-counters: var(--color-neutral-500);
+  --tw-prose-bullets: var(--color-neutral-300);
+  --tw-prose-hr: var(--color-neutral-200);
+  --tw-prose-quotes: var(--color-neutral-900);
+  --tw-prose-quote-borders: var(--color-neutral-200);
+  --tw-prose-captions: var(--color-neutral-500);
+  --tw-prose-kbd: var(--color-neutral-900);
+  --tw-prose-kbd-shadows: var(--color-neutral-900);
+  --tw-prose-code: var(--color-neutral-900);
+  --tw-prose-pre-code: var(--color-neutral-200);
+  --tw-prose-pre-bg: var(--color-neutral-800);
+  --tw-prose-th-borders: var(--color-neutral-300);
+  --tw-prose-td-borders: var(--color-neutral-200);
+  --tw-prose-invert-body: var(--color-neutral-300);
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-neutral-400);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-neutral-400);
+  --tw-prose-invert-bullets: var(--color-neutral-600);
+  --tw-prose-invert-hr: var(--color-neutral-700);
+  --tw-prose-invert-quotes: var(--color-neutral-100);
+  --tw-prose-invert-quote-borders: var(--color-neutral-700);
+  --tw-prose-invert-captions: var(--color-neutral-400);
+  --tw-prose-invert-kbd: var(--color-white);
+  --tw-prose-invert-kbd-shadows: var(--color-white);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-neutral-300);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --tw-prose-invert-th-borders: var(--color-neutral-600);
+  --tw-prose-invert-td-borders: var(--color-neutral-700);
+}
+
+@utility prose-stone {
+  --tw-prose-body: var(--color-stone-700);
+  --tw-prose-headings: var(--color-stone-900);
+  --tw-prose-lead: var(--color-stone-600);
+  --tw-prose-links: var(--color-stone-900);
+  --tw-prose-bold: var(--color-stone-900);
+  --tw-prose-counters: var(--color-stone-500);
+  --tw-prose-bullets: var(--color-stone-300);
+  --tw-prose-hr: var(--color-stone-200);
+  --tw-prose-quotes: var(--color-stone-900);
+  --tw-prose-quote-borders: var(--color-stone-200);
+  --tw-prose-captions: var(--color-stone-500);
+  --tw-prose-kbd: var(--color-stone-900);
+  --tw-prose-kbd-shadows: var(--color-stone-900);
+  --tw-prose-code: var(--color-stone-900);
+  --tw-prose-pre-code: var(--color-stone-200);
+  --tw-prose-pre-bg: var(--color-stone-800);
+  --tw-prose-th-borders: var(--color-stone-300);
+  --tw-prose-td-borders: var(--color-stone-200);
+  --tw-prose-invert-body: var(--color-stone-300);
+  --tw-prose-invert-headings: var(--color-white);
+  --tw-prose-invert-lead: var(--color-stone-400);
+  --tw-prose-invert-links: var(--color-white);
+  --tw-prose-invert-bold: var(--color-white);
+  --tw-prose-invert-counters: var(--color-stone-400);
+  --tw-prose-invert-bullets: var(--color-stone-600);
+  --tw-prose-invert-hr: var(--color-stone-700);
+  --tw-prose-invert-quotes: var(--color-stone-100);
+  --tw-prose-invert-quote-borders: var(--color-stone-700);
+  --tw-prose-invert-captions: var(--color-stone-400);
+  --tw-prose-invert-kbd: var(--color-white);
+  --tw-prose-invert-kbd-shadows: var(--color-white);
+  --tw-prose-invert-code: var(--color-white);
+  --tw-prose-invert-pre-code: var(--color-stone-300);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --tw-prose-invert-th-borders: var(--color-stone-600);
+  --tw-prose-invert-td-borders: var(--color-stone-700);
+}
+
 /* Invert (for dark mode) */
 @utility prose-invert {
   --tw-prose-body: var(--tw-prose-invert-body);
@@ -1576,3 +1814,38 @@
   --tw-prose-th-borders: var(--tw-prose-invert-th-borders);
   --tw-prose-td-borders: var(--tw-prose-invert-td-borders);
 }
+
+/* Element modifiers, e.g. prose-a:text-blue-600 */
+@custom-variant prose-headings (& :is(:where(h1, h2, h3, h4, h5, h6, th):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-h1 (& :is(:where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-h2 (& :is(:where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-h3 (& :is(:where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-h4 (& :is(:where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-h5 (& :is(:where(h5):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-h6 (& :is(:where(h6):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-p (& :is(:where(p):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-a (& :is(:where(a):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-blockquote (& :is(:where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-figure (& :is(:where(figure):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-figcaption (& :is(:where(figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-strong (& :is(:where(strong):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-em (& :is(:where(em):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-kbd (& :is(:where(kbd):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-code (& :is(:where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-pre (& :is(:where(pre):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-ol (& :is(:where(ol):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-ul (& :is(:where(ul):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-li (& :is(:where(li):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-dl (& :is(:where(dl):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-dt (& :is(:where(dt):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-dd (& :is(:where(dd):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-table (& :is(:where(table):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-thead (& :is(:where(thead):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-tr (& :is(:where(tr):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-th (& :is(:where(th):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-td (& :is(:where(td):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-img (& :is(:where(img):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-picture (& :is(:where(picture):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-video (& :is(:where(video):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-hr (& :is(:where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *))));
+@custom-variant prose-lead (& :is(:where([class~='lead']):not(:where([class~='not-prose'], [class~='not-prose'] *))));

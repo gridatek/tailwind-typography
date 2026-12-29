@@ -2,10 +2,18 @@
   "name": "tw-prose",
   "version": "0.0.10",
   "description": "CSS-only version of Tailwind Typography plugin (v4) with all prose variants",
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
+    "./index.css": "./index.css",
+    "./dist/index.css": "./index.css",
+    "./package.json": "./package.json"
+  },
   "main": "index.css",
   "files": [
-    "index.css",
-    "dist/index.css"
+    "index.css"
   ],
   "repository": {
     "type": "git",
@@ -21,12 +29,11 @@
   ],
   "author": "Khalil LAGRIDA",
   "license": "MIT",
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
   "bugs": {
     "url": "https://github.com/gridatek/tailwind-typography/issues"
   },
-  "homepage": "https://github.com/gridatek/tailwind-typography#readme",
-  "scripts": {
-    "build": "node -e \"const fs = require('fs'); fs.mkdirSync('dist', {recursive: true}); fs.copyFileSync('index.css', 'dist/index.css');\"",
-    "prepublishOnly": "npm run build"
-  }
+  "homepage": "https://github.com/gridatek/tailwind-typography#readme"
 }

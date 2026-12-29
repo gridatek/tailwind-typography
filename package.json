@@ -39,6 +39,7 @@
     "prepare": "husky",
     "dev": "npm run start --workspace=apps/demo",
     "build": "npm run build --workspaces --if-present",
+    "test": "node --test \"packages/tw-prose/test/*.test.mjs\"",
     "format": "prettier --write .",
     "update-demo-version": "npm run update-version --workspace=apps/demo",
     "test:playwright": "npm run test:playwright --workspace=apps/demo"
