@@ -32,6 +32,21 @@ Every colour has a default. Override any of them in your own `@theme` block:
 
 The `--tw-prose-invert-*` variables are the ones used by `prose-invert`. See the top of [`index.css`](https://github.com/gridatek/tailwind-typography/blob/main/packages/tw-prose/index.css) for the full list.
 
+To change colours for one part of the page only, set the variables on an element around the prose block:
+
+```css
+.blog-post {
+  --tw-prose-links: var(--color-red-600);
+  --tw-prose-invert-links: var(--color-red-400);
+}
+```
+
+```html
+<div class="blog-post">
+  <article class="prose dark:prose-invert">…</article>
+</div>
+```
+
 To toggle dark mode with a `.dark` class instead of the system setting, also add:
 
 ```css
